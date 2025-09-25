@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zero2Hero - Report Waste</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /* --- 1. General Styles & Variables --- */
+        :root {
+            --primary-green: #28a745;
+            --light-green: #e9f5ee;
+            --primary-blue: #6d5dfc;
+            --primary-text: #333;
+            --secondary-text: #666;
+            --border-color: #e0e0e0;
+            --background-light: #f8f9fa;
+            --background-white: #ffffff;
+            --font-family: 'Poppins', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--background-white);
+            color: var(--primary-text);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- 2. Main Layout --- */
+        .app-container {
+            display: flex;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* --- 3. Sidebar Navigation --- */
+        .sidebar {
+            width: 260px;
+            background-color: var(--background-light);
+            padding: 24px;
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-header {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-green);
+            margin-bottom: 40px;
+        }
+
+        .sidebar-nav ul {
+            list-style: none;
+        }
+
+        .sidebar-nav li a {
+            display: flex;
+            align-items: center;
+            padding: 14px 18px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            font-weight: 500;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .sidebar-nav li a:hover {
+            background-color: var(--light-green);
+        }
+
+        .sidebar-nav li.active a {
+            background-color: var(--light-green);
+            color: var(--primary-green);
+            font-weight: 600;
+        }
+
+        .sidebar-nav li a i {
+            width: 20px;
+            margin-right: 16px;
+            text-align: center;
+        }
+
+        /* --- 4. Main Content Area --- */
+        .main-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--background-white);
+            overflow-y: auto;
+        }
+
+        /* --- 5. Header --- */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .search-bar {
+            position: relative;
+            width: 300px;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 10px 15px 10px 40px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            outline: none;
+            font-family: var(--font-family);
+        }
+
+        .search-bar i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--secondary-text);
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .header-actions .icon-btn {
+            font-size: 20px;
+            color: var(--secondary-text);
+            cursor: pointer;
+        }
+
+        .rewards-balance {
+            font-weight: 600;
+            color: var(--primary-green);
+        }
+
+        .btn-login {
+            background-color: var(--primary-green);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .btn-login:hover {
+            background-color: #218838;
+        }
+
+        /* --- 6. Report Form Section --- */
+        .report-section {
+            padding: 40px;
+            max-width: 800px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .file-uploader {
+            border: 2px dashed var(--border-color);
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color 0.3s, background-color 0.3s;
+        }
+        
+        .file-uploader.dragover {
+            border-color: var(--primary-blue);
+            background-color: #f4f3ff;
+        }
+        
+        .file-uploader input[type="file"] {
+            display: none;
+        }
+        
+        .file-uploader i {
+            font-size: 40px;
+            color: var(--primary-blue);
+            margin-bottom: 16px;
+        }
+        
+        .file-uploader-text {
+            font-weight: 600;
+            font-size: 18px;
+        }
+        
+        .file-uploader-hint {
+            color: var(--secondary-text);
+            font-size: 14px;
+        }
+        
+        .file-info {
+            margin-top: 15px;
+            font-weight: 500;
+            color: var(--primary-green);
+        }
+        
+        .form-actions {
+            margin-top: 24px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-blue);
+            color: white;
+            margin-bottom: 24px;
+        }
+
+        .btn-success {
+            background-color: var(--primary-green);
+            color: white;
+        }
+        
+        .btn:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+            color: #666;
+        }
+        
+        .btn-primary.loading {
+            background-color: #8a7ffc;
+            cursor: wait;
+        }
+
+        .waste-form {
+            display: grid;
+            gap: 20px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--secondary-text);
+        }
+
+        .form-group input {
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background-color: var(--background-light);
+            font-family: var(--font-family);
+            font-size: 16px;
+        }
+        
+        .form-group input::placeholder {
+            color: #aaa;
+        }
+        
+        .form-group input:disabled {
+            color: var(--secondary-text);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                Zero2Hero
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="home.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li class="active"><a href="report-waste.html"><i class="fas fa-flag"></i> Report Waste</a></li>
+                    <li><a href="collect-waste.html""><i class="fas fa-recycle"></i> Collect Waste</a></li>
+                    <li><a href="rewards.html"><i class="fas fa-gift"></i> Rewards</a></li>
+                    <li><a href="leaderboard.html"><i class="fas fa-trophy"></i> Leaderboard</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="header">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search...">
+                </div>
+                <div class="header-actions">
+                    <i class="fas fa-bell icon-btn"></i>
+                    <span class="rewards-balance">
+                        <i class="fas fa-coins"></i> 0.00
+                    </span>
+                    <button class="btn-login">Login <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </header>
+
+            <section class="report-section">
+                <form id="reportForm">
+                    <label for="file-upload" class="file-uploader" id="file-uploader-label">
+                        <input type="file" id="file-upload" accept="image/png, image/jpeg, image/gif">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p class="file-uploader-text">Upload a file or drag and drop</p>
+                        <p class="file-uploader-hint">PNG, JPG, GIF up to 10MB</p>
+                        <p class="file-info" id="file-info-text"></p>
+                    </label>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-primary" id="verify-btn" disabled>Verify Waste</button>
+                    </div>
+
+                    <div class="waste-form">
+                        <div class="form-group">
+                            <label for="location">Location</label>
+                            <input type="text" id="location" placeholder="Verified waste location" disabled>
+                        </div>
+                        <div class="form-group">
+                            <label for="waste-type">Waste Type</label>
+                            <input type="text" id="waste-type" placeholder="Verified waste type" disabled>
+                        </div>
+                        <div class="form-group">
+                            <label for="amount">Estimated Amount</label>
+                            <input type="text" id="amount" placeholder="Verified amount" disabled>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                         <button type="submit" class="btn btn-success" id="submit-btn" disabled>Submit Report</button>
+                    </div>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Get DOM Elements ---
+            const uploaderLabel = document.getElementById('file-uploader-label');
+            const fileInput = document.getElementById('file-upload');
+            const fileInfoText = document.getElementById('file-info-text');
+            const verifyBtn = document.getElementById('verify-btn');
+            const submitBtn = document.getElementById('submit-btn');
+            const locationInput = document.getElementById('location');
+            const wasteTypeInput = document.getElementById('waste-type');
+            const amountInput = document.getElementById('amount');
+            const reportForm = document.getElementById('reportForm');
+
+            // --- File Uploader Logic ---
+            const handleFile = (file) => {
+                if (file) {
+                    fileInfoText.textContent = `✅ File selected: ${file.name}`;
+                    verifyBtn.disabled = false;
+                }
+            };
+            
+            // Event listener for file selection via click
+            fileInput.addEventListener('change', () => {
+                handleFile(fileInput.files[0]);
+            });
+
+            // Event listeners for drag and drop
+            uploaderLabel.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploaderLabel.classList.add('dragover');
+            });
+            
+            uploaderLabel.addEventListener('dragleave', () => {
+                uploaderLabel.classList.remove('dragover');
+            });
+            
+            uploaderLabel.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploaderLabel.classList.remove('dragover');
+                const file = e.dataTransfer.files[0];
+                fileInput.files = e.dataTransfer.files; // Assign file to input
+                handleFile(file);
+            });
+
+            // --- Verification Logic ---
+            verifyBtn.addEventListener('click', () => {
+                // Simulate an AI verification process
+                verifyBtn.textContent = 'Verifying...';
+                verifyBtn.classList.add('loading');
+                verifyBtn.disabled = true;
+
+                setTimeout(() => {
+                    // Reset button text and state
+                    verifyBtn.textContent = 'Verification Complete!';
+                    verifyBtn.classList.remove('loading');
+                    
+                    // Populate form fields with dummy data
+                    locationInput.value = 'Dehradun, Uttarakhand, India';
+                    wasteTypeInput.value = 'Plastic Bottles, Mixed Recyclables';
+                    amountInput.value = 'Approx. 2-3 kg';
+                    
+                    // Enable the submit button
+                    submitBtn.disabled = false;
+
+                }, 2500); // Simulate a 2.5-second verification
+            });
+
+            // --- Form Submission Logic ---
+            reportForm.addEventListener('submit', (e) => {
+                e.preventDefault(); // Prevent actual form submission
+                
+                // You can gather form data here if needed
+                const reportData = {
+                    location: locationInput.value,
+                    wasteType: wasteTypeInput.value,
+                    amount: amountInput.value,
+                    fileName: fileInput.files[0].name
+                };
+
+                console.log('Report Submitted:', reportData);
+                alert('Thank you! Your waste report has been submitted successfully. 🌍');
+                
+                // Optional: Reset the form after submission
+                reportForm.reset();
+                fileInfoText.textContent = '';
+                verifyBtn.textContent = 'Verify Waste';
+                verifyBtn.disabled = true;
+                submitBtn.disabled = true;
+            });
+        });
+    </script>
+
+</body>
+</html>

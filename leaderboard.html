@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zero2Hero Leaderboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Use the Inter font family */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="flex h-screen bg-gray-50">
+
+    <aside class="w-64 bg-white shadow-sm p-6 flex flex-col">
+        <div class="flex items-center space-x-2 mb-10">
+            <div class="w-8 h-8 bg-green-500 rounded-lg"></div>
+            <h1 class="text-xl font-bold text-gray-800">Zero2Hero</h1>
+        </div>
+        <nav class="flex-1">
+            <ul>
+                <li class="mb-2">
+                    <a href="home.html" class="flex items-center p-3 rounded-lg text-gray-500 hover:bg-gray-100 transition-colors">
+                        <svg class="mr-3 h-5 w-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                        Home
+                    </a>
+                </li>
+                <li class="mb-2">
+                    <a href="report-waste.html" class="flex items-center p-3 rounded-lg text-gray-500 hover:bg-gray-100 transition-colors">
+                        <svg class="mr-3 h-5 w-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                        Report Waste
+                    </a>
+                </li>
+                <li class="mb-2">
+                    <a href="collect-waste.html" class="flex items-center p-3 rounded-lg text-gray-500 hover:bg-gray-100 transition-colors">
+                        <svg class="mr-3 h-5 w-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path></svg>
+                        Collect Waste
+                    </a>
+                </li>
+                <li class="mb-2">
+                    <a href="rewards.html" class="flex items-center p-3 rounded-lg text-gray-500 hover:bg-gray-100 transition-colors">
+                       <svg class="mr-3 h-5 w-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 17 17 23 15.79 13.88"></polyline></svg>
+                        Rewards
+                    </a>
+                </li>
+                 <li class="mb-2">
+                    <a href="leaderboard.html" class="flex items-center p-3 rounded-lg bg-green-50 text-green-600 font-bold transition-colors">
+                        <svg class="mr-3 h-5 w-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                        Leaderboard
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="flex-1 p-8 overflow-y-auto">
+        <header class="flex justify-between items-center mb-8">
+            <div class="relative w-1/3">
+                 <svg class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 h-5 w-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" placeholder="Search..." class="w-full bg-white border border-gray-200 rounded-lg py-2.5 pl-12 pr-4 focus:outline-none focus:ring-2 focus:ring-green-400">
+            </div>
+
+            <div class="flex items-center space-x-6">
+                <div class="relative">
+                    <svg class="text-gray-600 h-6 w-6" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                    <span class="absolute -top-1 -right-1 flex h-3 w-3">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-3 w-3 bg-red-500 text-white text-xs items-center justify-center">1</span>
+                    </span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <span class="font-semibold text-gray-700">64.00</span>
+                </div>
+                <div class="flex items-center space-x-2 cursor-pointer">
+                    <img src="https://i.pravatar.cc/40?img=1" alt="User" class="w-10 h-10 rounded-full">
+                    <svg class="text-gray-500 h-5 w-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </div>
+            </div>
+        </header>
+
+        <div>
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Leaderboard</h2>
+            
+            <div class="bg-green-600 text-white p-6 rounded-2xl flex justify-between items-center shadow-lg">
+                <svg class="w-10 h-10 opacity-80" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>
+                <h3 class="text-2xl font-bold">Top Performers</h3>
+                <svg class="w-10 h-10 opacity-80" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="m15.48 8.12 1.42-1.42a2.48 2.48 0 0 0 0-3.5l-1.42-1.42a2.48 2.48 0 0 0-3.5 0L8.12 5.18"></path><path d="m5.18 8.12 1.42 1.42a2.48 2.48 0 0 0 3.5 0l1.42-1.42"></path><path d="m8.12 15.48-1.42 1.42a2.48 2.48 0 0 0 0 3.5l1.42 1.42a2.48 2.48 0 0 0 3.5 0l3.38-3.38"></path><path d="m18.88 5.18-1.42-1.42"></path><path d="M12 12 5.18 18.88"></path><path d="m14.07 14.07.71.71a2.48 2.48 0 0 0 3.5 0l.71-.71"></path></svg>
+            </div>
+
+            <div class="mt-4">
+                <div class="grid grid-cols-4 gap-4 text-left text-sm font-semibold text-gray-500 px-6 py-3">
+                    <span>RANK</span>
+                    <span>USER</span>
+                    <span>POINTS</span>
+                    <span>LEVEL</span>
+                </div>
+
+                <div class="grid grid-cols-4 gap-4 items-center bg-white rounded-2xl shadow-md p-5 mt-2 transition-transform transform hover:scale-[1.02]">
+                    <div class="flex items-center text-xl font-bold text-gray-700">
+                        <svg class="text-yellow-500 h-6 w-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor"><path d="M512 256c0 10.5-2.9 20.7-8.2 29.9l-11.4 20c-1.2 2-3.1 3.2-5.1 3.2s-3.9-1.2-5.1-3.2l-14.7-25.7c-2.8-4.8-8.1-7.9-13.8-7.9s-11 3.1-13.8 7.9l-14.7 25.7c-1.2 2-3.1 3.2-5.1 3.2s-3.9-1.2-5.1-3.2l-11.4-20c-5.3-9.2-8.2-19.4-8.2-29.9c0-30.9 25.1-56 56-56s56 25.1 56 56zM32 320c-17.7 0-32 14.3-32 32s14.3 32 32 32h448c17.7 0 32-14.3 32-32s-14.3-32-32-32H32zM219.3 54.6c-6.3-13.7-20.4-22.6-35.3-22.6H32c-17.7 0-32 14.3-32 32V224c0 17.7 14.3 32 32 32H184c14.9 0 29-8.9 35.3-22.6l45.2-96.4c6.3-13.7 20.4-22.6 35.3-22.6H448c17.7 0 32-14.3 32-32V64c0-17.7-14.3-32-32-32H300c-14.9 0-29 8.9-35.3 22.6L219.3 54.6z"/></svg>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 rounded-full bg-gray-200 mr-4 flex items-center justify-center">
+                             <svg class="text-gray-500 h-6 w-6" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                        </div>
+                        <span class="font-semibold text-gray-800">Mends Albert</span>
+                    </div>
+                    <div class="flex items-center font-bold text-gray-800">
+                         <svg class="w-5 h-5 text-blue-500 mr-2" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                        54
+                    </div>
+                    <div>
+                        <span class="bg-purple-100 text-purple-700 font-bold text-sm px-4 py-2 rounded-lg">
+                            Level 1
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

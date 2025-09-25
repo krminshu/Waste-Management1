@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zero2Hero - Dashboard</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- Global Styles & Variables --- */
+        :root {
+            --primary-green: #1e8755;
+            --light-green: #e9f7eb;
+            --dark-text: #333333;
+            --light-text: #6c757d;
+            --border-color: #e0e0e0;
+            --background-color: #f8f9fa;
+            --white: #ffffff;
+            --sidebar-width: 260px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--background-color);
+            color: var(--dark-text);
+        }
+
+        .container {
+            display: flex;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* --- Sidebar --- */
+        .sidebar {
+            width: var(--sidebar-width);
+            height: 100vh;
+            background-color: var(--white);
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            left: 0;
+            top: 0;
+            transition: transform 0.3s ease-in-out;
+            z-index: 1000;
+        }
+
+        .logo a {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark-text);
+            margin-bottom: 2.5rem;
+            display: block;
+        }
+
+        .sidebar-nav ul li {
+            margin-bottom: 1rem;
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            padding: 0.9rem 1.2rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--light-text);
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .sidebar-nav a i {
+            margin-right: 1rem;
+            font-size: 1.2rem;
+            width: 20px;
+            text-align: center;
+        }
+
+        .sidebar-nav a:hover {
+            background-color: var(--light-green);
+            color: var(--primary-green);
+        }
+
+        .sidebar-nav li.active a {
+            background-color: var(--light-green);
+            color: var(--primary-green);
+            font-weight: 600;
+        }
+
+        .settings {
+            margin-top: auto;
+        }
+
+        .settings a {
+            display: flex;
+            align-items: center;
+            color: var(--light-text);
+        }
+
+        .settings a i {
+            margin-right: 1rem;
+        }
+
+        /* --- Main Content --- */
+        .main-content {
+            flex-grow: 1;
+            margin-left: var(--sidebar-width);
+            padding: 1.5rem 2.5rem;
+            transition: margin-left 0.3s ease-in-out;
+        }
+
+        /* --- Header --- */
+        .main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .menu-toggle {
+            display: none; /* Hidden on desktop */
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark-text);
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background-color: var(--white);
+            padding: 0.6rem 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            width: 300px;
+        }
+
+        .search-bar i {
+            color: var(--light-text);
+        }
+
+        .search-bar input {
+            border: none;
+            outline: none;
+            margin-left: 0.5rem;
+            width: 100%;
+            font-size: 1rem;
+            background: transparent;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .notification-bell {
+            font-size: 1.4rem;
+            color: var(--dark-text);
+        }
+
+        .balance {
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+            gap: 0.5rem;
+            background: var(--white);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+        }
+
+        .balance i {
+            color: var(--primary-green);
+        }
+
+        .btn {
+            padding: 0.7rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: background-color 0.2s;
+        }
+
+        .btn-login {
+            background-color: var(--primary-green);
+            color: var(--white);
+        }
+
+        .btn-login:hover {
+            background-color: #1a7448;
+        }
+
+        /* --- Dashboard Section --- */
+        .dashboard-header {
+            text-align: left;
+            margin-bottom: 2rem;
+        }
+
+        .btn-get-started {
+            background-color: var(--primary-green);
+            color: var(--white);
+            font-size: 1rem;
+        }
+        .btn-get-started:hover {
+             background-color: #1a7448;
+        }
+
+        .feature-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .card {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        .card-icon.eco { background-color: #e9f7eb; color: #1e8755; }
+        .card-icon.rewards { background-color: #e6f3f8; color: #0a75a3; }
+        .card-icon.community { background-color: #f7f0e6; color: #b5812a; }
+
+        .card h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+            color: var(--dark-text);
+        }
+
+        .card p {
+            color: var(--light-text);
+            line-height: 1.6;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 992px) {
+            :root {
+                --sidebar-width: 240px;
+            }
+            .feature-cards {
+                grid-template-columns: 1fr;
+            }
+            .main-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            .header-right {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.show {
+                transform: translateX(0);
+                box-shadow: 5px 0 15px rgba(0,0,0,0.1);
+            }
+            
+            .main-content {
+                margin-left: 0;
+                padding: 1rem;
+            }
+
+            .menu-toggle {
+                display: block; /* Show hamburger icon */
+            }
+
+            .search-bar {
+                width: 100%;
+            }
+            .header-left {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo">
+                <a href="#">Zero2Hero</a>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="active"><a href="home.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="report-waste.html"><i class="fas fa-flag"></i> Report Waste</a></li>
+                    <li><a href="collect-waste.html"><i class="fas fa-recycle"></i> Collect Waste</a></li>
+                    <li><a href="rewards.html"><i class="fas fa-gift"></i> Rewards</a></li>
+                    <li><a href="leaderboard.html"fas fa-trophy"></i> Leaderboard</a></li>
+                </ul>
+            </nav>
+            <div class="settings">
+                <a href="#"><i class="fas fa-cog"></i> Settings</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="main-header">
+                <div class="header-left">
+                    <button class="menu-toggle" id="menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search...">
+                    </div>
+                </div>
+                <div class="header-right">
+                    <a href="#" class="notification-bell"><i class="fas fa-bell"></i></a>
+                    <div class="balance">
+                        <i class="fas fa-coins"></i>
+                        <span>0.00</span>
+                    </div>
+                    <a href="#" class="btn btn-login">Login <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </header>
+
+            <section class="dashboard">
+                <div class="dashboard-header">
+                    <button class="btn btn-get-started">Get Started <i class="fas fa-arrow-right"></i></button>
+                </div>
+                
+                <div class="feature-cards">
+                    <div class="card">
+                        <div class="card-icon eco">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h3>Eco-Friendly</h3>
+                        <p>Contribute to a cleaner environment by reporting and collecting waste.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon rewards">
+                            <i class="fas fa-coins"></i>
+                        </div>
+                        <h3>Earn Rewards</h3>
+                        <p>Get tokens for your contributions to waste management efforts.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon community">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Community-Driven</h3>
+                        <p>Be part of a growing community committed to sustainable practices.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.getElementById('menu-toggle');
+            const sidebar = document.querySelector('.sidebar');
+
+            // Check if both elements exist
+            if (menuToggle && sidebar) {
+                // Event listener for the menu toggle button
+                menuToggle.addEventListener('click', () => {
+                    sidebar.classList.toggle('show');
+                });
+
+                // Optional: Close sidebar when clicking outside of it on mobile
+                document.addEventListener('click', (event) => {
+                    // Check if the sidebar is shown and the click is outside the sidebar and the toggle button
+                    if (sidebar.classList.contains('show') && !sidebar.contains(event.target) && !menuToggle.contains(event.target)) {
+                        sidebar.classList.remove('show');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

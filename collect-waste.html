@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zero2Hero - Collect Waste</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /* General Setup & Variables */
+        :root {
+            --primary-green: #4CAF50;
+            --light-green: #e8f5e9;
+            --primary-blue: #007bff;
+            --light-blue: #e7f3ff;
+            --dark-text: #333;
+            --light-text: #666;
+            --border-color: #e0e0e0;
+            --background-color: #f4f7fa;
+            --white: #ffffff;
+            --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--background-color);
+            color: var(--dark-text);
+        }
+
+        /* Dashboard Layout */
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background-color: var(--white);
+            padding: 20px;
+            border-right: 1px solid var(--border-color);
+            flex-shrink: 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 40px;
+            color: var(--primary-green);
+        }
+
+        .logo .fa-recycle {
+            font-size: 24px;
+        }
+
+        .logo h1 {
+            font-size: 22px;
+        }
+
+        .nav-list {
+            list-style: none;
+        }
+
+        .nav-item a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 15px;
+            text-decoration: none;
+            color: var(--light-text);
+            font-weight: 500;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item a:hover {
+            background-color: var(--background-color);
+            color: var(--dark-text);
+        }
+
+        .nav-item.active a {
+            background-color: var(--light-green);
+            color: var(--primary-green);
+        }
+
+        /* Main Content Area */
+        .content-wrapper {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background-color: var(--white);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .search-bar {
+            position: relative;
+            width: 300px;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 10px 10px 10px 35px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background-color: var(--background-color);
+        }
+
+        .search-bar .fa-search {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--light-text);
+        }
+
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-actions .fa-bell {
+            font-size: 20px;
+            cursor: pointer;
+            color: var(--light-text);
+        }
+
+        .balance {
+            font-weight: 600;
+            background-color: #f0f0f0;
+            padding: 8px 12px;
+            border-radius: 15px;
+        }
+
+        .balance span {
+            color: var(--primary-green);
+        }
+
+        .login-btn {
+            background-color: var(--primary-green);
+            color: var(--white);
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 30px;
+            flex-grow: 1;
+        }
+
+        .main-content h2 {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .area-search-container {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .area-search-input {
+            width: 100%;
+            padding: 15px 20px 15px 45px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .area-search-container .fa-search {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--light-text);
+        }
+
+        /* Task Cards */
+        .task-list {
+            display: grid;
+            gap: 20px;
+        }
+
+        .task-card {
+            background-color: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .task-header {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .address {
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .badge {
+            font-size: 12px;
+            font-weight: 500;
+            padding: 4px 10px;
+            border-radius: 12px;
+            text-transform: capitalize;
+        }
+
+        .verified {
+            background-color: var(--light-blue);
+            color: var(--primary-blue);
+        }
+
+        .in-progress {
+            background-color: #fff3e0;
+            color: #ffa726;
+        }
+
+        .task-details {
+            display: flex;
+            gap: 20px;
+            color: var(--light-text);
+            flex-wrap: wrap;
+        }
+
+        .task-details span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .task-action {
+            justify-self: end;
+        }
+
+        .reward-earned {
+            color: var(--primary-green);
+            font-weight: 600;
+        }
+
+        .verify-btn {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .verify-btn:hover {
+            background-color: #0056b3;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .pagination button {
+            padding: 8px 16px;
+            border: 1px solid var(--border-color);
+            background-color: var(--white);
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .pagination button:disabled {
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+
+
+        /* Modal Styles */
+        .modal {
+            display: none; /* Hidden by default */
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.5); /* Dim background */
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: var(--white);
+            margin: auto;
+            padding: 30px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-title {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .modal-subtitle {
+            color: var(--light-text);
+            margin-bottom: 25px;
+        }
+
+        .upload-label {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .upload-area {
+            border: 2px dashed var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 30px;
+            transition: border-color 0.3s ease;
+        }
+        
+        .upload-area:hover {
+            border-color: var(--primary-blue);
+        }
+
+        .upload-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            min-height: 80px;
+        }
+
+        .upload-box i {
+            font-size: 24px;
+            color: var(--primary-blue);
+        }
+
+        .upload-box span {
+            font-weight: 600;
+            word-break: break-all;
+        }
+
+        .upload-box small {
+            color: var(--light-text);
+        }
+
+        .modal-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .modal-btn {
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .modal-btn.primary {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .modal-btn.secondary {
+            background-color: var(--white);
+            color: var(--dark-text);
+            border: 1px solid var(--border-color);
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .dashboard-container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+                height: auto;
+                padding: 15px;
+            }
+
+            .logo h1 {
+                font-size: 20px;
+            }
+            
+            .nav-list {
+                display: flex;
+                justify-content: space-around;
+                margin-top: 10px;
+            }
+
+            .nav-item a {
+                padding: 10px;
+                margin-bottom: 0;
+            }
+            
+            .nav-item a span {
+                display: none; 
+            }
+
+            .top-bar {
+                padding: 15px;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            
+            .search-bar {
+                width: 100%;
+                order: 2;
+            }
+
+            .user-actions {
+                width: 100%;
+                order: 1;
+                justify-content: space-between;
+            }
+            
+            .main-content {
+                padding: 15px;
+            }
+            
+            .main-content h2 {
+                font-size: 22px;
+            }
+
+            .task-card {
+                display: block; 
+            }
+
+            .task-details {
+                flex-direction: column;
+                gap: 10px;
+                align-items: flex-start;
+                margin-top: 15px;
+            }
+            
+            .task-action {
+                margin-top: 20px;
+                text-align: right;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <nav class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-recycle"></i>
+                <h1>Zero2Hero</h1>
+            </div>
+            <ul class="nav-list">
+                <li class="nav-item"><a href="home.html"><i class="fa-solid fa-house"></i> <span>Home</span></a></li>
+                <li class="nav-item"><a href="report-waste.html"><i class="fa-solid fa-triangle-exclamation"></i> <span>Report Waste</span></a></li>
+                <li class="nav-item active"><a href="collect-waste.html"><i class="fa-solid fa-truck-pickup"></i> <span>Collect Waste</span></a></li>
+                <li class="nav-item"><a href="rewards.html"><i class="fa-solid fa-award"></i> <span>Rewards</span></a></li>
+                <li class="nav-item"><a href="leaderboard.html"><i class="fa-solid fa-ranking-star"></i> <span>Leaderboard</span></a></li>
+            </ul>
+        </nav>
+
+        <div class="content-wrapper">
+            <header class="top-bar">
+                <div class="search-bar">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" placeholder="Search...">
+                </div>
+                <div class="user-actions">
+                    <i class="fa-solid fa-bell"></i>
+                    <div class="balance">
+                        <span>$</span><span id="balanceAmount">0.00</span> </div>
+                    <button class="login-btn">Login <i class="fa-solid fa-arrow-right-to-bracket"></i></button>
+                </div>
+            </header>
+
+            <main class="main-content">
+                <h2>Waste Collection Tasks</h2>
+                <div class="area-search-container">
+                    <input type="text" placeholder="Search by area..." class="area-search-input">
+                    <i class="fa-solid fa-search"></i>
+                </div>
+
+                <div class="task-list">
+                    <div class="task-card">
+                        <div class="task-header">
+                            <p class="address"><i class="fa-solid fa-location-dot"></i> 1520 W Guadalupe Rd #101, Gilbert, AZ 85233</p>
+                            <span class="badge verified">✓ verified</span>
+                        </div>
+                        <div class="task-details">
+                            <span><i class="fa-solid fa-box"></i> mixed waste</span>
+                            <span><i class="fa-solid fa-weight-hanging"></i> approximately 100 kg</span>
+                            <span><i class="fa-solid fa-calendar-days"></i> 2024-09-05</span>
+                        </div>
+                        <div class="task-action">
+                            <span class="reward-earned">Reward Earned</span>
+                        </div>
+                    </div>
+
+                    <div class="task-card">
+                        <div class="task-header">
+                            <p class="address"><i class="fa-solid fa-location-dot"></i> 9920 SW Beaverton Hillsdale Hwy, Beaverton, OR 97005</p>
+                            <span class="badge in-progress">in progress</span>
+                        </div>
+                        <div class="task-details">
+                            <span><i class="fa-solid fa-box"></i> mixed waste</span>
+                            <span><i class="fa-solid fa-weight-hanging"></i> approximately 100 kg</span>
+                            <span><i class="fa-solid fa-calendar-days"></i> 2024-09-05</span>
+                        </div>
+                        <div class="task-action">
+                            <button class="verify-btn open-modal-btn">Complete & Verify</button>
+                        </div>
+                    </div>
+                    
+                     <div class="task-card">
+                        <div class="task-header">
+                            <p class="address"><i class="fa-solid fa-location-dot"></i> 2000 N Shoreline Blvd Ground Floor, Mountain View, CA 94043</p>
+                            <span class="badge in-progress">in progress</span>
+                        </div>
+                        <div class="task-details">
+                            <span><i class="fa-solid fa-recycle"></i> recyclables</span>
+                            <span><i class="fa-solid fa-weight-hanging"></i> approximately 50 kg</span>
+                            <span><i class="fa-solid fa-calendar-days"></i> 2024-09-06</span>
+                        </div>
+                         <div class="task-action">
+                            <button class="verify-btn open-modal-btn">Accept & Verify</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pagination">
+                    <button disabled>Previous</button>
+                    <span>Page 1 of 1</span>
+                    <button>Next</button>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div id="verifyModal" class="modal">
+        <div class="modal-content">
+            <h3 class="modal-title">Verify Collection</h3>
+            <p class="modal-subtitle">Upload a photo of the collected waste to verify and earn your reward.</p>
+            
+            <p class="upload-label">Upload Image</p>
+            <div class="upload-area">
+                <input type="file" id="fileUpload" hidden>
+                <label for="fileUpload" class="upload-box">
+                    <i class="fa-solid fa-arrow-up-from-bracket"></i>
+                    <span>Upload a file</span>
+                    <small>PNG, JPG, GIF up to 10MB</small>
+                </label>
+            </div>
+
+            <div class="modal-actions">
+                <button class="modal-btn primary" id="confirmVerifyBtn">Verify Collection</button>
+                <button class="modal-btn secondary close-modal">Close</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const modal = document.getElementById('verifyModal');
+            const openModalBtns = document.querySelectorAll('.open-modal-btn'); 
+            const closeModalBtns = document.querySelectorAll('.close-modal');
+            const confirmVerifyBtn = document.getElementById('confirmVerifyBtn');
+            const fileUploadInput = document.getElementById('fileUpload');
+            const uploadBox = document.querySelector('.upload-box');
+            const originalUploadBoxHTML = uploadBox.innerHTML;
+
+            // **** NEW: Get balance element and set initial balance ****
+            const balanceAmountEl = document.getElementById('balanceAmount');
+            let currentBalance = 0;
+
+            let activeTaskActionContainer = null;
+
+            openModalBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    activeTaskActionContainer = this.parentElement; 
+                    modal.style.display = 'flex';
+                });
+            });
+
+            confirmVerifyBtn.addEventListener('click', () => {
+                // Prevent action if the button belongs to an already completed task
+                if (activeTaskActionContainer && !activeTaskActionContainer.querySelector('.reward-earned')) {
+                    // 1. Update button to "Reward Earned"
+                    activeTaskActionContainer.innerHTML = '<span class="reward-earned">Reward Earned</span>';
+                    
+                    // 2. Update the task's badge to "verified"
+                    const taskCard = activeTaskActionContainer.closest('.task-card');
+                    if (taskCard) {
+                        const badge = taskCard.querySelector('.badge');
+                        if (badge) {
+                            badge.textContent = '✓ verified';
+                            badge.classList.remove('in-progress');
+                            badge.classList.add('verified');
+                        }
+                    }
+
+                    // **** NEW LOGIC STARTS HERE ****
+                    // 3. Update the balance
+                    currentBalance += 50;
+                    balanceAmountEl.textContent = currentBalance.toFixed(2);
+                    // **** NEW LOGIC ENDS HERE ****
+
+                    // 4. Close the modal
+                    closeModal();
+                }
+            });
+
+            fileUploadInput.addEventListener('change', function() {
+                if (this.files && this.files.length > 0) {
+                    const fileName = this.files[0].name;
+                    uploadBox.innerHTML = `
+                        <i class="fa-solid fa-file-check" style="color: var(--primary-green);"></i>
+                        <span>${fileName}</span>
+                    `;
+                }
+            });
+
+            const closeModal = () => {
+                modal.style.display = 'none';
+                activeTaskActionContainer = null; 
+                fileUploadInput.value = '';
+                uploadBox.innerHTML = originalUploadBoxHTML;
+            };
+            
+            closeModalBtns.forEach(btn => {
+                btn.addEventListener('click', closeModal);
+            });
+
+            window.addEventListener('click', (event) => {
+                if (event.target === modal) {
+                    closeModal();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
